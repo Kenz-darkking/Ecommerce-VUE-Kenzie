@@ -4,7 +4,7 @@
       <!-- Top Section: Upgrade Your PC -->
       <div class="upgrade-section">
         <span class="quote">"Upgrade Your</span>
-        <span class="highlight-pc">PRODUCTIVITY"</span>
+        <span class="highlight-pc">P<span class="pc-cursor">|"</span></span>
       </div>
 
       <div class="top-divider"></div>
@@ -80,12 +80,12 @@ const goToProducts = () => {
   position: relative;
 }
 
-.hero-wrapper {
+  hero-wrapper {
   max-width: 1200px;
   margin: 0 auto;
-  border: 4px solid #0066cc;
+  border: none;
   border-radius: 8px;
-  padding: 25px;
+  padding: 50px 30px;
   background: #fff;
   position: relative;
 }
@@ -123,14 +123,14 @@ const goToProducts = () => {
 /* Main Content Box */
 .content-box {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 30px;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
   align-items: center;
-  padding: 25px;
+  padding: 10px 10px 30px 10px;
   border: none;
   border-radius: 6px;
-  background: #fafafa;
-  min-height: 240px;
+  background: transparent;
+  min-height: 320px;
 }
 
 /* Laptop Section */
@@ -150,8 +150,8 @@ const goToProducts = () => {
 }
 
 .laptop-image {
-  width: 240px;
-  height: 160px;
+  width: 420px;
+  height: 260px;
   background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
   border-radius: 8px;
   display: flex;
@@ -206,19 +206,19 @@ const goToProducts = () => {
 .typewriter-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .line {
   display: block;
-  font-size: 44px;
+  font-size: 64px;
   font-weight: 900;
   color: #000;
-  line-height: 1.1;
+  line-height: 1.05;
   overflow: hidden;
   white-space: nowrap;
-  border-right: 3px solid #000;
-  animation: typing 0.6s steps(20, end) forwards, blink 1s infinite;
+  border-right: 4px solid #000;
+  animation: typing 0.7s steps(30, end) forwards, blink 1s infinite;
 }
 
 .line-1 {
@@ -249,9 +249,9 @@ const goToProducts = () => {
 }
 
 .description {
-  font-size: 14px;
+  font-size: 16px;
   color: #333;
-  margin: 0;
+  margin: 10px 0 0 0;
   font-weight: 500;
 }
 
@@ -259,38 +259,32 @@ const goToProducts = () => {
 .button-section {
   display: flex;
   justify-content: center;
-  padding: 20px 0 15px 0;
+  padding: 30px 0 10px 0;
 }
 
 .btn-shop-now {
-  background: linear-gradient(180deg, #ffdd00 0%, #ffcc00 100%);
+  background: #ffeb3b;
   color: #000;
-  border: 3px solid #000;
-  padding: 12px 36px;
+  border: 2px solid #000;
+  padding: 10px 22px;
   font-size: 14px;
   font-weight: 900;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
 }
 
 .btn-shop-now:hover {
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
-}
-
-.btn-shop-now:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0px 0px 0px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* Dividers */
 .middle-divider {
-  border-bottom: none;
-  margin: 15px 0;
+  display: none;
 }
 
 /* Features Section */
@@ -298,22 +292,37 @@ const goToProducts = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  padding: 15px 0;
+  padding: 18px 0;
+}
+
+.features-bar {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  background: #f3eefe;
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 15, 20, 0.04);
 }
 
 .feature {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  border: none;
+  padding: 6px 8px;
   border-radius: 4px;
   font-size: 13px;
   font-weight: 600;
   color: #333;
   white-space: nowrap;
+}
+
+.feature-separator {
+  display: none;
+}
+
+.feature-icon {
+  font-size: 14px;
 }
 
 .feature-icon {
