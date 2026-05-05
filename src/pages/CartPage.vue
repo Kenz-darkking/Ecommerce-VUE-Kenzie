@@ -75,7 +75,7 @@
               <span>Rp {{ formatPrice(store.getCartTotal() + 50000 + Math.floor(store.getCartTotal() * 0.1)) }}</span>
             </div>
 
-            <button class="btn-checkout">
+            <button class="btn-checkout" @click="proceedToCheckout">
               💳 Proceed to Checkout
             </button>
 
@@ -120,6 +120,11 @@ const confirmClear = () => {
 const applyPromo = () => {
   alert(`Promo code "${promoCode.value}" applied!`)
   promoCode.value = ''
+}
+
+const proceedToCheckout = () => {
+  // simple flow: navigate to payment page
+  store.currentPage = 'payment'
 }
 </script>
 

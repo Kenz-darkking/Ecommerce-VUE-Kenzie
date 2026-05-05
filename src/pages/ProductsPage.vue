@@ -18,24 +18,31 @@
     <div class="products-container">
       <div class="products-grid">
         <div class="product-card" v-for="product in filteredProducts" :key="product.id" style="animation: fadeIn 0.6s ease-in-out">
-          <div class="product-image">
-            <div class="image-emoji">{{ product.image }}</div>
-          </div>
-          
-          <div class="product-info">
-            <h3>{{ product.name }}</h3>
-            <p class="price">Rp {{ formatPrice(product.price) }}</p>
-            
-            <div class="rating">
-              <span v-for="i in 5" :key="i" class="star">⭐</span>
-              <span class="reviews">({{ product.reviews }})</span>
+          <div class="card-inner">
+            <div class="product-image">
+              <template v-if="!product.imageSrc && typeof product.image === 'string' && product.image.length < 6">
+                <div class="image-emoji">{{ product.image }}</div>
+              </template>
+              <template v-else>
+                <img :src="product.imageSrc || laptop" alt="product" />
+              </template>
             </div>
-            
-            <p class="code">SKU: {{ product.code }}</p>
-            
-            <div class="product-actions">
-              <button class="btn-details" @click="viewDetails(product)">View Details</button>
-              <button class="btn-cart" @click="addToCart(product)">Add to Cart</button>
+
+            <div class="product-info">
+              <h3 class="product-name">{{ product.name }}</h3>
+              <p class="price">Harga: <span>Rp {{ formatPrice(product.price) }}</span></p>
+
+              <div class="rating">
+                <span v-for="i in 5" :key="i" class="star">☆</span>
+                <span class="reviews">({{ product.reviews }})</span>
+              </div>
+
+              <p class="code">SKU: {{ product.code }}</p>
+
+              <div class="product-actions">
+                <button class="btn-cart" @click="addToCart(product)">Add To Cart</button>
+                <button class="btn-details" @click="viewDetails(product)">View Details</button>
+              </div>
             </div>
           </div>
         </div>
@@ -48,6 +55,7 @@
 import { ref, computed } from 'vue'
 import { store } from '../store.js'
 import { products } from '../products.js'
+import laptop from '../assets/Laptop.jpeg'
 
 const selectedCategory = ref('All')
 const selectedProduct = ref(null)
@@ -79,194 +87,126 @@ const viewDetails = (product) => {
 <style scoped>
 .products-page {
   flex: 1;
-  padding: 40px 20px;
+  padding: 40px 20px 60px;
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
   animation: fadeIn 0.6s ease-in-out;
 }
 
-.products-header {
-  margin-bottom: 40px;
-}
-
-.products-header h1 {
-  font-size: 36px;
-  margin-bottom: 20px;
-  color: #333;
-}
-
 .products-filter {
   display: flex;
+  justify-content: center;
   gap: 10px;
-  flex-wrap: wrap;
+  margin-top: 8px;
+  margin-bottom: 18px;
 }
 
 .filter-btn {
-  padding: 10px 20px;
-  border: 2px solid #ddd;
-  border-radius: 25px;
-  background: #fff;
+  background: transparent;
+  border: 1px solid #cfcfcf;
   color: #333;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
   cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 6px rgba(15,15,20,0.04);
 }
 
 .filter-btn:hover {
-  border-color: #ffb800;
-  color: #ffb800;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15,15,20,0.06);
 }
 
 .filter-btn.active {
-  background: #ffb800;
-  border-color: #ffb800;
+  background: linear-gradient(90deg,#667eea,#8f6be6);
   color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 28px rgba(103,80,236,0.16);
+}
+
+.products-header {
+  margin-bottom: 28px;
+}
+
+.products-header h1 {
+  font-size: 40px;
+  margin-bottom: 18px;
+  color: #111;
+  font-weight: 900;
 }
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
 }
 
 .product-card {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
+  background: transparent;
+  border-radius: 20px;
 }
 
-.product-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
-  border-color: #ffb800;
-}
-
-.product-image {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  padding: 30px 20px;
+.card-inner {
+  background: #e6e6e6;
+  border-radius: 20px;
+  padding: 26px 18px 28px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  height: 200px;
-  position: relative;
-  overflow: hidden;
+  min-height: 340px;
 }
 
-.product-image::before {
-  content: '';
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  background: rgba(255, 184, 0, 0.1);
-  border-radius: 50%;
-  animation: pulse 3s ease-in-out infinite;
+.product-image img {
+  width: 150px;
+  object-fit: contain;
+  margin-bottom: 8px;
 }
 
-.image-emoji {
-  font-size: 100px;
-  position: relative;
-  z-index: 1;
-}
+.image-emoji { font-size: 80px; margin-bottom: 8px; }
 
 .product-info {
-  padding: 20px;
+  width: 100%;
+  text-align: center;
 }
 
-.product-info h3 {
-  font-size: 16px;
-  margin-bottom: 10px;
-  color: #333;
-  line-height: 1.3;
+.product-name {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 8px 0 10px;
 }
 
 .price {
   font-size: 18px;
-  font-weight: 700;
-  color: #ffb800;
-  margin-bottom: 10px;
+  font-weight: 800;
+  margin-bottom: 12px;
 }
 
 .rating {
   display: flex;
-  align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
-.star {
-  font-size: 12px;
+.star { font-size: 18px; color: #111; }
+
+.code { font-size: 12px; color: #777; margin-bottom: 12px; }
+
+.product-actions { display:flex; flex-direction:column; gap:12px; }
+
+.btn-cart { background:#ffe600; border:2px solid #000; color:#000; padding:12px 16px; border-radius:10px; font-weight:700; cursor:pointer; }
+.btn-details { background:#d93025; border:2px solid #b71c1c; color:#fff; padding:11px 16px; border-radius:10px; font-weight:700; cursor:pointer; }
+
+@media (max-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-.reviews {
-  font-size: 12px;
-  color: #666;
+@media (max-width: 640px) {
+  .products-grid { grid-template-columns: repeat(1, 1fr); }
+  .products-header h1 { font-size: 28px; }
 }
 
-.code {
-  font-size: 11px;
-  color: #999;
-  margin-bottom: 15px;
-}
-
-.product-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.btn-details,
-.btn-cart {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.btn-details {
-  background: #f0f0f0;
-  color: #333;
-}
-
-.btn-details:hover {
-  background: #e0e0e0;
-}
-
-.btn-cart {
-  background: #ffb800;
-  color: #000;
-}
-
-.btn-cart:hover {
-  background: #ff9900;
-  transform: scale(1.05);
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 768px) {
-  .products-page {
-    padding: 20px;
-  }
-
-  .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
-  }
-}
+@keyframes fadeIn { from { opacity:0; transform:translateY(20px) } to { opacity:1; transform:translateY(0) } }
 </style>

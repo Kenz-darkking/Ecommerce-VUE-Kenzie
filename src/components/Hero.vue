@@ -4,7 +4,10 @@
       <!-- Top Section: Upgrade Your PC -->
       <div class="upgrade-section">
         <span class="quote">"Upgrade Your</span>
-        <span class="highlight-pc">P<span class="pc-cursor">|"</span></span>
+        <span class="highlight-pc">
+          P<span class="productivity-typewriter">roductivity</span>
+          <span class="pc-cursor">|"</span>
+        </span>
       </div>
 
       <div class="top-divider"></div>
@@ -15,7 +18,7 @@
         <div class="laptop-section">
           <div class="laptop-visual">
             <div class="laptop-image">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect fill='%23e8e8e8' width='300' height='200' rx='10'/%3E%3Crect fill='%231a1a2e' x='20' y='30' width='260' height='120' rx='5'/%3E%3Crect fill='%23ffd700' x='30' y='40' width='70' height='50'/%3E%3Crect fill='%234a4aff' x='110' y='40' width='90' height='50'/%3E%3Crect fill='%23333' x='200' y='40' width='70' height='50'/%3E%3Crect fill='%23666' y='160' width='300' height='30' rx='5'/%3E%3C/svg%3E" alt="Laptop" />
+              <img :src="laptop" alt="Laptop" />
             </div>
             <div class="floating-device phone">📱</div>
             <div class="floating-device tablet">📱</div>
@@ -23,13 +26,11 @@
         </div>
 
         <!-- Right: Content -->
-        <div class="content-section">
-          <div class="typewriter-container">
-            <div class="typewriter-text">
-              <span class="line line-1">Ultimate</span>
-              <span class="line line-2">Performance</span>
-              <span class="line line-3">Live Here!</span>
-            </div>
+        <div class="content-section floating-copy">
+          <div class="headline-stack">
+            <span class="line line-1">Ultimate</span>
+            <span class="line line-2">Performance</span>
+            <span class="line line-3">Live Here!</span>
           </div>
           <p class="description">LapTopia always good and trusted</p>
         </div>
@@ -67,6 +68,7 @@
 
 <script setup>
 import { store } from '../store'
+import laptop from '../assets/Laptop.jpeg'
 
 const goToProducts = () => {
   store.currentPage = 'products'
@@ -80,7 +82,7 @@ const goToProducts = () => {
   position: relative;
 }
 
-  hero-wrapper {
+.hero-wrapper {
   max-width: 1200px;
   margin: 0 auto;
   border: none;
@@ -94,25 +96,45 @@ const goToProducts = () => {
 .upgrade-section {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding-bottom: 15px;
   margin-bottom: 10px;
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
+  text-align: center;
 }
 
 .quote {
   color: #000;
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
 }
 
 .highlight-pc {
   color: #ffcc00;
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 900;
   text-shadow: 2px 2px 0px #000;
   letter-spacing: 2px;
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.productivity-typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  max-width: 0;
+  animation: productivityTypingLoop 4s steps(12, end) infinite 0.2s;
+}
+
+.pc-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1s infinite;
 }
 
 .top-divider {
@@ -199,14 +221,15 @@ const goToProducts = () => {
   justify-content: center;
 }
 
-.typewriter-container {
-  margin-bottom: 15px;
+.floating-copy {
+  animation: subtleFloat 4s ease-in-out infinite;
 }
 
-.typewriter-text {
+.headline-stack {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  align-items: center;
 }
 
 .line {
@@ -215,37 +238,33 @@ const goToProducts = () => {
   font-weight: 900;
   color: #000;
   line-height: 1.05;
-  overflow: hidden;
-  white-space: nowrap;
-  border-right: 4px solid #000;
-  animation: typing 0.7s steps(30, end) forwards, blink 1s infinite;
-}
-
-.line-1 {
-  animation-delay: 0.1s;
-  width: 0;
-}
-
-.line-2 {
-  animation-delay: 1.2s;
-  width: 0;
-}
-
-.line-3 {
-  animation-delay: 2.5s;
-  width: 0;
-}
-
-@keyframes typing {
-  to {
-    width: 100%;
-    border-right: 3px solid transparent;
-  }
+  border-right: none;
+  animation: none;
 }
 
 @keyframes blink {
   0%, 49% { border-right-color: #000; }
   50%, 100% { border-right-color: transparent; }
+}
+
+@keyframes productivityTypingLoop {
+  0% {
+    max-width: 0;
+  }
+  45% {
+    max-width: 11ch;
+  }
+  70% {
+    max-width: 11ch;
+  }
+  100% {
+    max-width: 0;
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .description {
@@ -344,6 +363,10 @@ const goToProducts = () => {
   .line {
     font-size: 36px;
   }
+
+  .highlight-pc {
+    font-size: 30px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -352,11 +375,11 @@ const goToProducts = () => {
   }
 
   .upgrade-section {
-    font-size: 24px;
+    font-size: 28px;
   }
 
   .highlight-pc {
-    font-size: 30px;
+    font-size: 34px;
   }
 
   .content-box {

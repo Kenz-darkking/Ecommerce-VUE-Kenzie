@@ -9,6 +9,10 @@ import ProductDetailPage from './pages/ProductDetailPage.vue'
 import CartPage from './pages/CartPage.vue'
 import CategoriesPage from './pages/CategoriesPage.vue'
 import SearchPage from './pages/SearchPage.vue'
+import PaymentPage from './pages/PaymentPage.vue'
+import ContactPage from './pages/ContactPage.vue'
+import LoginPage from './pages/LoginPage.vue'
+import SignupPage from './pages/SignupPage.vue'
 </script>
 
 <template>
@@ -26,10 +30,17 @@ import SearchPage from './pages/SearchPage.vue'
     
     <!-- Cart Page -->
     <CartPage v-else-if="store.currentPage === 'cart'" />
+
+    <!-- Payment Page -->
+    <PaymentPage v-else-if="store.currentPage === 'payment'" />
     
     <!-- Categories Page -->
     <CategoriesPage v-else-if="store.currentPage === 'categories'" />
-    
+    <!-- Contact Page -->
+    <ContactPage v-else-if="store.currentPage === 'contact'" />
+    <!-- Auth Pages -->
+    <LoginPage v-else-if="store.currentPage === 'login'" />
+    <SignupPage v-else-if="store.currentPage === 'signup'" />
     <!-- Search Page -->
     <SearchPage v-else-if="store.currentPage === 'search'" />
     

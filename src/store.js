@@ -2,6 +2,8 @@ import { reactive } from 'vue'
 
 export const store = reactive({
   cartItems: [],
+  user: null,
+  loggedIn: false,
   currentPage: 'home',
   searchQuery: '',
 
@@ -30,6 +32,17 @@ export const store = reactive({
 
   clearCart() {
     this.cartItems = []
+  },
+
+  login(user) {
+    this.user = user
+    this.loggedIn = true
+  },
+
+  logout() {
+    this.user = null
+    this.loggedIn = false
+    this.currentPage = 'home'
   },
 
   getCartTotal() {
